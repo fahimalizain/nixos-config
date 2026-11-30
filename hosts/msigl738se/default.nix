@@ -18,6 +18,7 @@
     ./autostart.nix
     ../../modules/programs/1password.nix
     ../../modules/programs/rustdesk.nix
+    ../../modules/services/display-power.nix
     ../../modules/services/k3s.nix
     ../../modules/services/tailscale.nix
   ];
@@ -100,6 +101,10 @@
   # Start the RustDesk GUI on login.
   # autostart.nix writes ~/.config/autostart/rustdesk.desktop.
   my_services.autostart.rustdesk = true;
+
+  # Screen blanks and the panel powers off after a minute idle; the machine
+  # itself never suspends, including on lid close (k3s worker).
+  my_services.displayPower.enable = true;
 
   # k3s worker joining the control plane on thinkpad-nixos. The join token
   # is a secret and is deliberately not in this public repo. Before the

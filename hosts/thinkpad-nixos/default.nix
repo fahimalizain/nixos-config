@@ -21,6 +21,7 @@
     ../../modules/programs/1password.nix
     ../../modules/programs/rustdesk.nix
     ../../modules/services/cloudflare.nix
+    ../../modules/services/display-power.nix
     ../../modules/services/k3s.nix
     ../../modules/services/tailscale.nix
   ];
@@ -103,6 +104,10 @@
   # Start the RustDesk GUI on login.
   # autostart.nix writes ~/.config/autostart/rustdesk.desktop.
   my_services.autostart.rustdesk = true;
+
+  # Screen blanks and the panel powers off after a minute idle; the machine
+  # itself never suspends, including on lid close (k3s control plane).
+  my_services.displayPower.enable = true;
 
   # Single-node k3s control plane. Flux CD manages workloads; cluster
   # manifests live in the separate homek3s repo.
