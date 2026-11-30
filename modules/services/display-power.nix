@@ -1,9 +1,12 @@
 # Display power for the LXQt/X11 hosts.
 #
-# lxqt-session autostarts XScreenSaver, which takes over the server saver and
-# leaves DPMS disabled, so the screen animates but the panel never powers off.
-# Its autostart entry is shadowed with Hidden=true and the X server is given
-# the timeouts directly.
+# Two LXQt autostart programs fight over the X server's saver and DPMS:
+#   - XScreenSaver takes over the saver and leaves DPMS disabled, so the
+#     screen animates but the panel never powers off.
+#   - lxqt-powermanagement rewrites the DPMS timeouts to 0 0 0 at startup so
+#     that it can power the panel off on its own 10/5-minute schedule.
+# Both autostart entries are shadowed with Hidden=true; the X server gets the
+# timeouts directly instead.
 #
 # The machines are k3s nodes: they must not suspend on idle or on lid close.
 
@@ -40,6 +43,14 @@ in
         Type=Application
         Name=XScreenSaver
         Exec=xscreensaver -no-splash
+        Hidden=true
+      '';
+
+      "autostart/lxqt-powermanagement.desktop".text = ''
+        [Desktop Entry]
+        Type=Application
+        Name=Power Management
+        Exec=lxqt-powermanagement
         Hidden=true
       '';
 
