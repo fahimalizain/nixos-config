@@ -58,6 +58,34 @@
     extraGroups = [ "networkmanager" "wheel" ];
   };
 
+  # Extra data disks. Both already contain ext4 filesystems; they are mounted
+  # by UUID so renaming a label or adding another disk cannot change what is
+  # mounted where.
+  #
+  # nofail keeps the machine bootable (and reachable over Tailscale for
+  # recovery) if a data disk dies or is unplugged, at the cost of k3s falling
+  # back to the root filesystem for any hostPath volume on the missing disk.
+  fileSystems."/mnt/data" = {
+    device = "/dev/disk/by-uuid/ccfd74f0-d926-4653-afa9-8ff5b7a99f5d";
+    fsType = "ext4";
+    options = [ "nofail" "x-systemd.device-timeout=10s" ];
+  };
+
+  fileSystems."/mnt/storage-fast" = {
+    device = "/dev/disk/by-uuid/31269da6-02aa-4596-bc90-8cc03f8284b3";
+    fsType = "ext4";
+    options = [ "nofail" "x-systemd.device-timeout=10s" ];
+  };
+
+  # Parent directory for k3s hostPath volumes. Kept root-owned: kubelet and
+  # the k3s local-path provisioner run as root, and per-workload ownership is
+  # set by the manifests in the homek3s repo (initContainer/securityContext),
+  # not here.
+  systemd.tmpfiles.rules = [
+    "d /mnt/data/k3s 0755 root root -"
+    "d /mnt/storage-fast/k3s 0755 root root -"
+  ];
+
   # X11 + LXQt desktop
   services.xserver.enable = true;
   services.xserver.displayManager.lightdm.enable = true;
