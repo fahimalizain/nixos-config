@@ -84,6 +84,10 @@
   systemd.tmpfiles.rules = [
     "d /mnt/data/k3s 0755 root root -"
     "d /mnt/storage-fast/k3s 0755 root root -"
+    # qBittorrent downloads. Owned by its service user so the daemon can
+    # create torrent subdirectories there; world-readable for Jellyfin/other
+    # consumers on the cluster.
+    "d /mnt/data/downloads 0755 qbittorrent qbittorrent -"
   ];
 
   # Refuse to start k3s unless both data disks are mounted. Without this,
@@ -118,6 +122,32 @@
 
   # Firefox
   programs.firefox.enable = true;
+
+  # qBittorrent, headless with the Web UI. Runs as the dedicated
+  # `qbittorrent` system user; its profile lives on the root disk, downloads
+  # go to the 1TB data disk (see the tmpfiles rule above).
+  #
+  # Settings are deliberately not pinned via serverConfig: that option makes
+  # the module rewrite qBittorrent.conf on every service start, which would
+  # undo anything changed in the Web UI (including the password). Set the
+  # default save path to /mnt/data/downloads once in the Web UI instead.
+  #
+  # The Web UI is reachable over the tailnet only. On first start qBittorrent
+  # prints a temporary admin password to the journal:
+  #   journalctl -u qbittorrent | grep 'temporary password'
+  services.qbittorrent = {
+    enable = true;
+    webuiPort = 8080;
+    # Record acceptance of the legal notice instead of printing it at every
+    # start. Without this, qbittorrent-nox still starts, it is just noisy.
+    extraArgs = [ "--confirm-legal-notice" ];
+  };
+
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 8080 ];
+
+  # nofail would otherwise let qBittorrent start with /mnt/data missing and
+  # write downloads into an empty directory on the root filesystem.
+  systemd.services.qbittorrent.unitConfig.RequiresMountsFor = [ "/mnt/data" ];
 
   # 1Password GUI + CLI. polkitPolicyOwners lets the GUI unlock without a
   # root authentication prompt.
