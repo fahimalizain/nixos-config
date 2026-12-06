@@ -86,6 +86,14 @@
     "d /mnt/storage-fast/k3s 0755 root root -"
   ];
 
+  # Refuse to start k3s unless both data disks are mounted. Without this,
+  # nofail would let k3s come up and silently write hostPath volumes to the
+  # root filesystem when a disk is missing.
+  systemd.services.k3s.unitConfig.RequiresMountsFor = [
+    "/mnt/data"
+    "/mnt/storage-fast"
+  ];
+
   # X11 + LXQt desktop
   services.xserver.enable = true;
   services.xserver.displayManager.lightdm.enable = true;
