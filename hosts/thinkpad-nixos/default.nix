@@ -23,6 +23,7 @@
     ../../modules/services/cloudflare.nix
     ../../modules/services/display-power.nix
     ../../modules/services/k3s.nix
+    ../../modules/services/ssh.nix
     ../../modules/services/tailscale.nix
   ];
 
@@ -134,6 +135,16 @@
   # Stable address for the API, independent of Wi-Fi/DHCP changes. The k3s
   # module opens 6443 on tailscale0 when this is enabled.
   my_services.tailscale.enable = true;
+
+  # SSH server, key-only. The authorized key is the pair managed for GitHub
+  # in hosts/thinkpad-nixos/home.nix; the private half stays in 1Password.
+  # Add further keys here as needed.
+  my_services.ssh = {
+    enable = true;
+    authorizedKeys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJMTFvMRPOzg6Y8LAdsAY2v8V5aVk6rYon6TzYJM9h2S ThinkpadNixOS"
+    ];
+  };
 
   # Installs the cloudflared CLI and runs a token-based connector for
   # host-local services. Create /etc/cloudflared/token (mode 0600) first;

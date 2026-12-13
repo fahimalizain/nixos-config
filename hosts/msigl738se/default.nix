@@ -20,6 +20,7 @@
     ../../modules/programs/rustdesk.nix
     ../../modules/services/display-power.nix
     ../../modules/services/k3s.nix
+    ../../modules/services/ssh.nix
     ../../modules/services/tailscale.nix
   ];
 
@@ -33,24 +34,6 @@
 
   # NetworkManager applet for the LXQt panel
   programs.nm-applet.enable = true;
-
-  # SSH server. Key-only: the account has no password set, so password and
-  # keyboard-interactive logins are disabled. services.openssh opens port 22
-  # in the firewall automatically.
-  services.openssh = {
-    enable = true;
-    settings = {
-      PasswordAuthentication = false;
-      KbdInteractiveAuthentication = false;
-    };
-  };
-
-  # Public keys allowed to log in as fahimalizain. The private halves stay in
-  # 1Password; the matching public key is managed in hosts/msigl738se/home.nix
-  # for the client side. Add further keys here as needed.
-  users.users.fahimalizain.openssh.authorizedKeys.keys = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKCnOaNsNW56S75t1Ykee15eXOruLxxKqvksGE1t5afA MSIGL738SE-NixOS"
-  ];
 
   # Time zone
   time.timeZone = "Asia/Kolkata";
@@ -223,6 +206,16 @@
   # k3s module opens kubelet and flannel ports on tailscale0 when this is
   # enabled.
   my_services.tailscale.enable = true;
+
+  # SSH server, key-only. The authorized key is the pair managed for GitHub
+  # in hosts/msigl738se/home.nix; the private half stays in 1Password. Add
+  # further keys here as needed.
+  my_services.ssh = {
+    enable = true;
+    authorizedKeys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKCnOaNsNW56S75t1Ykee15eXOruLxxKqvksGE1t5afA MSIGL738SE-NixOS"
+    ];
+  };
 
   # Allow unfree packages (1Password is unfree)
   nixpkgs.config.allowUnfree = true;

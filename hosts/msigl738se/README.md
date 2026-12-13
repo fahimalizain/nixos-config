@@ -40,8 +40,9 @@ from the next section exists.
    unset K3S_TOKEN
    ```
 
-   `read -s` keeps the token out of shell history. The ThinkPad does not run
-   sshd, so there is no one-line `ssh` version of this step.
+   `read -s` keeps the token out of shell history. The ThinkPad runs an SSH
+   server, so the `ssh -t ...` one-liner in `hosts/msigl738se/default.nix`
+   works as an alternative.
 
 3. Restart k3s so it picks up the token:
 
