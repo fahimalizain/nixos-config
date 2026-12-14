@@ -13,7 +13,6 @@
   # project shell uses.
   # - @openchamber/web: CLI/web server (distinct from the openchamber brew cask
   #   desktop app in default.nix).
-  # - @getpaseo/cli: Paseo CLI.
   # - @opencode-ai/browser-control: Browser Control CLI + MCP server; drives the
   #   real Chrome via the unpacked extension shipped in the npm package. Load it
   #   once from "$(npm root -g)/@opencode-ai/browser-control/extension/dist" and
@@ -26,7 +25,7 @@
     # Drop nvm shims if a parent shell exported them into the activation env
     unset NVM_DIR NVM_BIN NVM_INC
     if [ -x /opt/homebrew/bin/npm ]; then
-      $DRY_RUN_CMD /opt/homebrew/bin/npm install -g @openchamber/web @getpaseo/cli @opencode-ai/browser-control
+      $DRY_RUN_CMD /opt/homebrew/bin/npm install -g @openchamber/web @opencode-ai/browser-control
     else
       echo "install-npm-packages: skipping — Homebrew npm missing (brew install node)" >&2
     fi

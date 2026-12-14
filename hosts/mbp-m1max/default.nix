@@ -24,6 +24,7 @@
   homebrew = {
     enable = true;
     taps = [
+      "anomalyco/tap"
       "esengine/reasonix"
       "nikitabobko/tap"
       "agentwrapper/tap"
@@ -66,7 +67,7 @@
       "1password-cli"
       "claude-code"
       "google-chrome"
-      "webex"
+      "anomalyco/tap/hex"  # local voice dictation (Hex.app)
       "microsoft-teams"
       "iina"
       "obs"
