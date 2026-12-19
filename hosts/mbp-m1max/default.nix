@@ -26,7 +26,6 @@
     taps = [
       "anomalyco/tap"
       "esengine/reasonix"
-      "nikitabobko/tap"
       "agentwrapper/tap"
       "hashicorp/tap"
       "mobile-dev-inc/tap"
@@ -96,7 +95,7 @@
       # adb/fastboot/hprof-conv come from the Android SDK's platform-tools,
       # which home.nix puts on PATH.  Installing this cask would add a second
       # copy that shadows the SDK in /opt/homebrew/bin.
-      "aerospace"
+      "anomaly-spaceman"     # tiling window manager; self-updates (replaces aerospace)
       "raycast"
       "superwhisper"
       "wezterm"
@@ -155,7 +154,7 @@
     wvous-tr-corner = 2;
   };
 
-  # Third-party taps (esengine/reasonix, nikitabobko/tap) need explicit
+  # Third-party taps (esengine/reasonix) need explicit
   # trust before `brew bundle` runs, otherwise `command-not-found` and
   # other brew commands will prompt.  Without `--force-cleanup`, `zap`
   # preserves tap state across rebuilds, so a single `mkBefore` trust is
