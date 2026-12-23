@@ -51,7 +51,7 @@
 
       # Mac mini over Tailscale. Same IdentitiesOnly trap as GitHub: without
       # it, sshd disconnects with "Too many authentication failures".
-      "fahims-mac-mini fahims-mac-mini.tail8395b3.ts.net" = {
+      "m2-mac-mini fahims-mac-mini fahims-mac-mini.tail8395b3.ts.net" = {
         HostName = "fahims-mac-mini.tail8395b3.ts.net";
         User = "fahimalizain";
         IdentityAgent = "~/.1password/agent.sock";
