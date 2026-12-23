@@ -64,7 +64,7 @@
       "rustdesk"
       "1password"
       "1password-cli"
-      "claude-code"
+      "claude-code@latest"  # latest channel: stable lags ~a week and is still pre-Opus 5.6
       "google-chrome"
       "anomalyco/tap/hex"  # local voice dictation (Hex.app)
       "microsoft-teams"
