@@ -49,6 +49,16 @@
         UserKnownHostsFile = "~/.ssh/known_hosts_github";
       };
 
+      # Mac mini over Tailscale. Same IdentitiesOnly trap as GitHub: without
+      # it, sshd disconnects with "Too many authentication failures".
+      "fahims-mac-mini fahims-mac-mini.tail8395b3.ts.net" = {
+        HostName = "fahims-mac-mini.tail8395b3.ts.net";
+        User = "fahimalizain";
+        IdentityAgent = "~/.1password/agent.sock";
+        IdentitiesOnly = "yes";
+        IdentityFile = "~/.ssh/M2MacMini.pub";
+      };
+
       # Every other host: sign with the 1Password agent.
       "*" = {
         IdentityAgent = "~/.1password/agent.sock";
@@ -56,10 +66,13 @@
     };
   };
 
-  # Public half of the GitHub key. The private half stays in 1Password;
-  # this file exists only so ssh knows which agent key to offer.
+  # Public halves of 1Password SSH keys. Private halves stay in 1Password;
+  # these files exist only so ssh knows which agent key to offer.
   home.file.".ssh/ThinkpadNixOS.pub".text = ''
     ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJMTFvMRPOzg6Y8LAdsAY2v8V5aVk6rYon6TzYJM9h2S ThinkpadNixOS
+  '';
+  home.file.".ssh/M2MacMini.pub".text = ''
+    ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILENTP8KtiqYDwZAUe16ICjOLb3k+r5k5hKOrQLWkpwi M2MacMini
   '';
 
   # GitHub's published host keys, pinned so the first connection neither
