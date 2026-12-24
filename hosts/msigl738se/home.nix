@@ -1,9 +1,11 @@
-{ ... }:
+{ pkgs-unstable, ... }:
 
 {
   # User account settings (host-specific)
   home.username = "fahimalizain";
   home.homeDirectory = "/home/fahimalizain";
+
+  home.packages = [ pkgs-unstable.claude-code ];
 
   # 1Password's SSH agent socket. Requires the app to be signed in and
   # Settings → Developer → "Use the SSH Agent" enabled.
