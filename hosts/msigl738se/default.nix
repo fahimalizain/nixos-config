@@ -230,6 +230,7 @@
     btop
     jq           # JSON processor for shell pipelines
     yt-dlp       # YouTube (and other site) downloader
+    ffmpeg       # stream muxing for yt-dlp
     # Not in the stock install, but the nrs/nrb aliases run a pre-build hook
     # that calls git, and flakes only see git-tracked files.
     git
